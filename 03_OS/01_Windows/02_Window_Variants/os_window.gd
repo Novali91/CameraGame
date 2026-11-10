@@ -2,12 +2,14 @@ class_name OSWindow
 extends Control
 
 # Change if margins change
-const MARGIN_SIZE: int = 10
+const MARGIN_SIZE: int = 15
 
 const LEFT: int = 1
 const RIGHT: int = 2
 const BOTTOM: int = 8
 const TOP: int = 4
+
+const HALF_CURSOR_SIZE: int = 12
 
 @onready var _os_bar: OSBar = $Window/ResizeMargins/VBoxContainer/OSBar
 @onready var _window: PanelContainer = $Window
@@ -103,13 +105,12 @@ func _check_resize(pos: Vector2) -> void:
 	pass
 
 func _unresize() -> void:
-	
 	_resizing = false
 	_cur_loc = ResizeLocation.NONE
 	
 	if _reset_cursor:
-		_unhover_resize_handles()
-		_reset_cursor = false
+		if _hover_resize_handles(get_global_mouse_position()):
+			_reset_cursor = false
 	
 	## Change cursor?
 	
@@ -123,6 +124,9 @@ func _calculate_resize(pos: Vector2) -> ResizeLocation:
 	var pos_y: float = pos.y
 	var glob_x: float = global_position.x
 	var glob_y: float = global_position.y
+	
+	## Ensure it's not out of bounds:
+	
 	## Check left/right:
 	
 	if pos_x >= glob_x and pos_x <= (glob_x+MARGIN_SIZE):
@@ -211,34 +215,34 @@ func _resize(delta_mouse: Vector2) -> void:
 			size.y += delta_mouse.y
 	pass
 
-func _hover_resize_handles(pos: Vector2) -> void:
+func _hover_resize_handles(pos: Vector2) -> bool:
 	
 	if _resizing:
-		return
+		return false
 	
 	var cur_pos: ResizeLocation = _calculate_resize(pos)
 	
 	match cur_pos:
 		ResizeLocation.LEFT:
-			DisplayServer.cursor_set_custom_image(_hori_cursor)
+			DisplayServer.cursor_set_custom_image(_hori_cursor, 0, Vector2(HALF_CURSOR_SIZE, 0))
 		ResizeLocation.RIGHT:
 			DisplayServer.cursor_set_custom_image(_hori_cursor)
 		ResizeLocation.TOP:
-			DisplayServer.cursor_set_custom_image(_vert_cursor)
+			DisplayServer.cursor_set_custom_image(_vert_cursor, 0, Vector2(0, HALF_CURSOR_SIZE))
 		ResizeLocation.BOTTOM:
 			DisplayServer.cursor_set_custom_image(_vert_cursor)
 		ResizeLocation.BOTTOM_LEFT:
-			DisplayServer.cursor_set_custom_image(_bl_cursor)
+			DisplayServer.cursor_set_custom_image(_bl_cursor, 0, Vector2(HALF_CURSOR_SIZE, 0))
 		ResizeLocation.TOP_RIGHT:
-			DisplayServer.cursor_set_custom_image(_bl_cursor)
+			DisplayServer.cursor_set_custom_image(_bl_cursor, 0, Vector2(0, HALF_CURSOR_SIZE))
 		ResizeLocation.BOTTOM_RIGHT:
 			DisplayServer.cursor_set_custom_image(_br_cursor)
 		ResizeLocation.TOP_LEFT:
-			DisplayServer.cursor_set_custom_image(_br_cursor)
+			DisplayServer.cursor_set_custom_image(_br_cursor, 0, Vector2(HALF_CURSOR_SIZE, HALF_CURSOR_SIZE))
 		ResizeLocation.NONE:
 			_unhover_resize_handles()
-	
-	pass
+			return true
+	return false
 
 func _unhover_resize_handles() -> void:
 	## Set cursor back to whatever we make default cursor

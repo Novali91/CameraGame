@@ -33,10 +33,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_smaum")
 
 [node name="ResizeMargins" type="MarginContainer" parent="Window" unique_id=361568993]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 script = ExtResource("2_c3efw")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Window/ResizeMargins" unique_id=1863261995]
