@@ -1,0 +1,371 @@
+[gd_scene format=3 uid="uid://coval1k47iy5n"]
+
+[sub_resource type="Gradient" id="Gradient_ftjq4"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dlryn"]
+gradient = SubResource("Gradient_ftjq4")
+width = 1920
+height = 1080
+
+[sub_resource type="LabelSettings" id="LabelSettings_xlfh4"]
+font_size = 120
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_hns3f"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nmh65"]
+gradient = SubResource("Gradient_hns3f")
+
+[node name="MapLayout" type="Node2D" unique_id=1374884068]
+
+[node name="Rooms" type="Node2D" parent="." unique_id=950103179]
+
+[node name="Sprite2D" type="Sprite2D" parent="Rooms" unique_id=1791697491]
+self_modulate = Color(0.55, 1, 0.6625, 1)
+position = Vector2(4910, -2732)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D" unique_id=296356482]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Green House
+(Large)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Rooms" unique_id=1970757498]
+self_modulate = Color(1, 0.55, 0.55, 1)
+position = Vector2(-2271, -631)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D2" unique_id=931692413]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Drill
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Rooms" unique_id=1391058570]
+self_modulate = Color(1, 0.55, 0.55, 1)
+position = Vector2(3691.0002, -1499)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D4" unique_id=1010283480]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Control Room
+(Small)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D5" type="Sprite2D" parent="Rooms" unique_id=1334705966]
+self_modulate = Color(0.55, 1, 0.8575, 1)
+position = Vector2(130, -1694.0001)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D5" unique_id=528279244]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Mess Hall
+(Large)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D6" type="Sprite2D" parent="Rooms" unique_id=1966759228]
+self_modulate = Color(0.9925, 1, 0.55, 1)
+position = Vector2(2520, -2466)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D6" unique_id=1663945135]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Bridge
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="Rooms" unique_id=1547890400]
+self_modulate = Color(1, 0.79, 0.55, 1)
+position = Vector2(-2268, 439)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D3" unique_id=2090955151]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Refinement
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D7" type="Sprite2D" parent="Rooms" unique_id=12030294]
+self_modulate = Color(1, 0.79, 0.55, 1)
+position = Vector2(2540, 719)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D7" unique_id=554567010]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Common Room
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D12" type="Sprite2D" parent="Rooms" unique_id=564195298]
+self_modulate = Color(1, 0.55, 0.8875, 1)
+position = Vector2(4983, 516)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D12" unique_id=370539224]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Cabins
+(Large)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D8" type="Sprite2D" parent="Rooms" unique_id=1150080195]
+self_modulate = Color(0.55, 0.61750007, 1, 1)
+position = Vector2(607, 1273)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D8" unique_id=1679107001]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Baths
+(Small)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D9" type="Sprite2D" parent="Rooms" unique_id=215475196]
+self_modulate = Color(0.82000005, 1, 0.55, 1)
+position = Vector2(2497.4995, -590)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D9" unique_id=143996050]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Power Station
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D11" type="Sprite2D" parent="Rooms" unique_id=1976522215]
+self_modulate = Color(0.82000005, 1, 0.55, 1)
+position = Vector2(2279.0002, -1548)
+scale = Vector2(0.75, 0.75)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D11" unique_id=645225050]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Labs
+(Small)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D10" type="Sprite2D" parent="Rooms" unique_id=1807593545]
+self_modulate = Color(0.8799999, 0.55, 1, 1)
+position = Vector2(135, -90)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D10" unique_id=824051254]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Storage
+(Large)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D13" type="Sprite2D" parent="Rooms" unique_id=1357464975]
+self_modulate = Color(0.55, 1, 0.8125, 1)
+position = Vector2(5862, -1120)
+scale = Vector2(1.5, 1.5)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D13" unique_id=848323024]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Landing Deck
+(Large)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D14" type="Sprite2D" parent="Rooms" unique_id=1941044587]
+self_modulate = Color(0.55, 1, 0.8125, 1)
+position = Vector2(-2271, -1705)
+texture = SubResource("GradientTexture2D_dlryn")
+
+[node name="Label" type="Label" parent="Rooms/Sprite2D14" unique_id=442701234]
+custom_minimum_size = Vector2(1000, 500)
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+text = "Private Quarters
+(Medium)"
+label_settings = SubResource("LabelSettings_xlfh4")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Connectors" type="Node2D" parent="." unique_id=1141310039]
+
+[node name="Sprite2D" type="Sprite2D" parent="Connectors" unique_id=1313737009]
+position = Vector2(-1314.9999, 286)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Connectors" unique_id=159697400]
+position = Vector2(-1311, -523.99994)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Connectors" unique_id=823385586]
+position = Vector2(-1311.0001, -1695)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Connectors" unique_id=2069335186]
+position = Vector2(1567.0001, -1386.0001)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D10" type="Sprite2D" parent="Connectors" unique_id=1832605110]
+position = Vector2(3509.0002, 689)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D11" type="Sprite2D" parent="Connectors" unique_id=1100949173]
+position = Vector2(1586.0001, 942)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D12" type="Sprite2D" parent="Connectors" unique_id=1203563455]
+position = Vector2(1575, 368.00006)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D13" type="Sprite2D" parent="Connectors" unique_id=729119440]
+position = Vector2(128, -878.9999)
+scale = Vector2(3.938, 1.641)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D14" type="Sprite2D" parent="Connectors" unique_id=1374120349]
+position = Vector2(5326.0005, -1935.0001)
+scale = Vector2(3.938, 1.641)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D15" type="Sprite2D" parent="Connectors" unique_id=1693260920]
+position = Vector2(5865, -307)
+scale = Vector2(3.938, 1.641)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D17" type="Sprite2D" parent="Connectors" unique_id=629810553]
+position = Vector2(2260, -1166)
+scale = Vector2(3.938, 1.641)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D16" type="Sprite2D" parent="Connectors" unique_id=345918716]
+position = Vector2(-2265, -111)
+scale = Vector2(3.938, 1.641)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Connectors" unique_id=674544497]
+position = Vector2(1537.0001, -2263)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Connectors" unique_id=1597829408]
+position = Vector2(2992, -1359)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Connectors" unique_id=1006110629]
+position = Vector2(3466, -2248.0002)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Connectors" unique_id=400682048]
+position = Vector2(1545.5, -611.0001)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Connectors" unique_id=63427371]
+position = Vector2(4417, -1385)
+scale = Vector2(1.640625, 3.9375005)
+texture = SubResource("GradientTexture2D_nmh65")
