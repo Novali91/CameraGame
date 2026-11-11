@@ -34,6 +34,8 @@ var _is_maximized: bool = false
 var _prev_size: Vector2
 var _prev_pos: Vector2
 
+var _prev_pos_min: Vector2
+
 enum ResizeLocation {
 	TOP,
 	LEFT,
@@ -81,13 +83,40 @@ func _physics_process(delta: float) -> void:
 	_last_mouse_pos = get_global_mouse_position()
 	pass
 
+func taskbar_icon_pressed() -> void:
+	selected()
+	
+	if is_minimized:
+		_unminimize()
+	else:
+		_minimize()
+	pass
+
 ## For buttons in the top bar:
 func _minimize() -> void:
-	visible = false
 	
-	var tween: Tween
+	var tween: Tween = create_tween()
+	
+	_prev_pos_min = global_position
+	
+	tween.tween_property(self, "position", taskbar_icon.global_position+(0.2 * taskbar_icon.size), 0.15)
+	tween.parallel().tween_property(self, "scale", Vector2(0.1, 0.1), 0.15)
+	tween.parallel().tween_property(self, "visible", false, 0.3)
 	
 	is_minimized = true
+	pass
+
+func _unminimize() -> void:
+	
+	var tween: Tween = create_tween()
+	
+	visible = true
+	is_minimized = false
+	
+	tween.tween_property(self, "position", _prev_pos_min, 0.15)
+	tween.parallel().tween_property(self, "scale", Vector2(1, 1), 0.15)
+	
+	
 	pass
 
 func _maximize_pressed() -> void:
@@ -96,7 +125,6 @@ func _maximize_pressed() -> void:
 	
 	else:
 		_maximize()
-	
 
 func _maximize() -> void:
 	_prev_pos = global_position
@@ -105,8 +133,8 @@ func _maximize() -> void:
 	# Parallel tween to make it big
 	
 	var tween: Tween = create_tween()
-	tween.tween_property(self, "position", Vector2.ZERO, 0.2)
-	tween.parallel().tween_property(self, "size", GameInfo.SCREEN_SIZE, 0.2)
+	tween.tween_property(self, "position", Vector2.ZERO, 0.15)
+	tween.parallel().tween_property(self, "size", GameInfo.SCREEN_SIZE, 0.15)
 	
 	selected()
 	
@@ -122,8 +150,8 @@ func _unmaximize(from_button: bool) -> void:
 	# Parallel tween to set size and pos to prev size and prev pos
 	if from_button:
 		var tween: Tween = create_tween()
-		tween.tween_property(self, "position", _prev_pos, 0.2)
-		tween.parallel().tween_property(self, "size", _prev_size, 0.2)
+		tween.tween_property(self, "position", _prev_pos, 0.15)
+		tween.parallel().tween_property(self, "size", _prev_size, 0.15)
 	
 	selected()
 	

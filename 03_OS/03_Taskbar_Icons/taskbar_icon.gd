@@ -15,7 +15,4 @@ func _on_mouse_exited() -> void:
 	nameBubble.visible = false
 
 func _on_pressed() -> void:
-	window.selected()
-	if window.is_minimized:
-		window.visible = true
-		window.is_minimized = false
+	window.taskbar_icon_pressed()
