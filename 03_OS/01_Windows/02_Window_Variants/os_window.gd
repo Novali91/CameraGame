@@ -28,6 +28,12 @@ var taskbar_icon: TaskbarIcon
 
 var is_minimized: bool = false
 
+var _is_maximized: bool = false
+
+# For returning when unmaximizing
+var _prev_size: Vector2
+var _prev_pos: Vector2
+
 enum ResizeLocation {
 	TOP,
 	LEFT,
@@ -55,7 +61,7 @@ var _dragging: bool = false
 func _ready() -> void:
 	_os_bar.close_pressed.connect(_close)
 	_os_bar.minimize_pressed.connect(_minimize)
-	_os_bar.maximize_pressed.connect(_maximize)
+	_os_bar.maximize_pressed.connect(_maximize_pressed)
 	_resize_margins.clicked.connect(_check_resize)
 	_resize_margins.unclicked.connect(_unresize)
 	_os_bar.clicked.connect(_bar_pressed)
@@ -78,13 +84,54 @@ func _physics_process(delta: float) -> void:
 ## For buttons in the top bar:
 func _minimize() -> void:
 	visible = false
+	
+	var tween: Tween
+	
 	is_minimized = true
 	pass
 
-func _maximize(is_max: bool) -> void:
-	print(is_max)
+func _maximize_pressed() -> void:
+	if _is_maximized: 
+		_unmaximize(true)
+	
+	else:
+		_maximize()
+	
+
+func _maximize() -> void:
+	_prev_pos = global_position
+	_prev_size = size
+	
+	# Parallel tween to make it big
+	
+	var tween: Tween = create_tween()
+	tween.tween_property(self, "position", Vector2.ZERO, 0.2)
+	tween.parallel().tween_property(self, "size", GameInfo.SCREEN_SIZE, 0.2)
+	
 	selected()
+	
+	# Change sprite of maximize button
+	_os_bar.set_unmax_sprite()
+	
+	_is_maximized = true
+	
 	pass
+
+func _unmaximize(from_button: bool) -> void:
+	
+	# Parallel tween to set size and pos to prev size and prev pos
+	if from_button:
+		var tween: Tween = create_tween()
+		tween.tween_property(self, "position", _prev_pos, 0.2)
+		tween.parallel().tween_property(self, "size", _prev_size, 0.2)
+	
+	selected()
+	
+	_is_maximized = false
+	
+	# Change sprite of maximize button
+	_os_bar.set_max_sprite()
+	
 
 func _close() -> void:
 	desktop.window_closed(self)
@@ -99,6 +146,9 @@ func _check_resize(pos: Vector2) -> void:
 	
 	_cur_loc = loc
 	_resizing = true
+	
+	if _is_maximized:
+		_unmaximize(false)
 	
 	## Change cursor?
 	
@@ -258,6 +308,9 @@ func _unhover_resize_handles() -> void:
 
 func _bar_pressed(pos: Vector2) -> void:
 	_dragging = true
+	
+	if _is_maximized:
+		_unmaximize(false)
 	
 	pass
 

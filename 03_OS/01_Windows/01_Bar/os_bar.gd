@@ -43,8 +43,8 @@ func _process(delta: float) -> void:
 func _close_pressed_emit() -> void:
 	close_pressed.emit()
 
-func _maximize_pressed_emit(is_max: bool) -> void:
-	maximize_pressed.emit(is_max)
+func _maximize_pressed_emit() -> void:
+	maximize_pressed.emit()
 
 func _minimize_pressed_emit() -> void:
 	minimize_pressed.emit()
@@ -63,3 +63,9 @@ func _bar_pressed(pos: Vector2) -> void:
 
 func _bar_unpressed() -> void:
 	unclicked.emit()
+
+func set_max_sprite() -> void:
+	_maximize.set_max_sprite()
+
+func set_unmax_sprite() -> void:
+	_maximize.set_min_sprite()
