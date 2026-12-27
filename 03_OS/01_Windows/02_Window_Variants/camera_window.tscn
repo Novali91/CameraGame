@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://bw8dyxvexr5mk" path="res://01_Assets/02_Icons/01_Recording_Buttons/play2.png" id="13_6ixep"]
 [ext_resource type="Texture2D" uid="uid://6glqp8fbfbme" path="res://01_Assets/02_Icons/01_Recording_Buttons/fastforward.png" id="14_cbhcu"]
 [ext_resource type="Texture2D" uid="uid://dyfypbt5r37g0" path="res://01_Assets/02_Icons/01_Recording_Buttons/fastforward2.png" id="15_ne5uk"]
+[ext_resource type="Script" uid="uid://d38m28scdapjj" path="res://02_Map/conversation_viewer.gd" id="16_mjirp"]
+[ext_resource type="PackedScene" uid="uid://i03mt82ikfyo" path="res://04_People/01_Navigation/dialogue_line.tscn" id="17_ragsd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_55gks"]
 bg_color = Color(0.3255085, 0.3255085, 0.3255085, 1)
@@ -84,19 +86,52 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+ratio = 2.0
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer" unique_id=1513958495]
+[node name="HBoxContainer" type="HBoxContainer" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer" unique_id=1690788414]
 layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer" unique_id=1513958495]
+layout_mode = 2
+size_flags_horizontal = 3
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/SubViewportContainer" unique_id=494281393]
+[node name="SubViewport" type="SubViewport" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer/SubViewportContainer" unique_id=494281393]
 handle_input_locally = false
-size = Vector2i(342, 342)
+size = Vector2i(182, 184)
 size_2d_override = Vector2i(2000, 2000)
 size_2d_override_stretch = true
 render_target_update_mode = 4
 
-[node name="Map" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/SubViewportContainer/SubViewport" unique_id=1922977521 instance=ExtResource("4_u308d")]
+[node name="Map" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1922977521 instance=ExtResource("4_u308d")]
+
+[node name="ConversationViewer" type="Control" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer" unique_id=18654650]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("16_mjirp")
+conversation_line = ExtResource("17_ragsd")
+
+[node name="ColorRect" type="ColorRect" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer/ConversationViewer" unique_id=2056900095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16078432, 0.16078432, 0.16078432, 0.28235295)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer/ConversationViewer" unique_id=1540301053]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/ResizeMargins/VBoxContainer/Control/AspectRatioContainer/HBoxContainer/ConversationViewer/ScrollContainer" unique_id=647398183]
+custom_minimum_size = Vector2(0, 2000)
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="CameraSelector" type="OptionButton" parent="Window/ResizeMargins/VBoxContainer/Control" unique_id=1738741948]
 layout_mode = 0

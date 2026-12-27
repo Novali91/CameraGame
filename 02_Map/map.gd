@@ -5,11 +5,12 @@ class_name Map
 @export var people_node: Node
 @export var camera_locations_node: Node
 @export var conversations_node: Node
-@export var conversation_viewer: ConversationViewer
 var people: Array[Person] = []
 var camera_locations: Array[CameraLocation] = []
 var conversations: Array[Conversation] = []
 @export var max_time: float
+
+signal conversation_changed(new_conversation: Conversation)
 
 func _ready() -> void:
 	var people_nodes = people_node.get_children()
@@ -28,7 +29,6 @@ func play(time: float, cam_name: String) -> void:
 	cam.position = get_camera_location(cam_name).position
 	for person in people:
 		person.travel(time)
-	conversation_viewer.update_conversation(time)
 
 func get_camera_location(cam_name: String) -> CameraLocation:
 	for camera_location in camera_locations:
